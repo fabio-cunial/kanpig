@@ -76,6 +76,7 @@ pub fn diploid_haplotypes(
     let (loss, assignments, _, _): (f32, _, _, _) =
         kmedoids::fasterpam(&distance_matrix.view(), &mut medoids, 100);
     debug!("Loss: {}", loss);
+    println!("FC_MEDOIDS> {},{}", medoids[0], medoids[1]);
 
     let mut haps = vec![haplos[medoids[0]].clone(), haplos[medoids[1]].clone()];
     let mut hps_cnt = [[0, 0], [0, 0]];
